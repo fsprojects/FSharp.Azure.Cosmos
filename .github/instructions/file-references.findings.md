@@ -75,7 +75,13 @@ NuGet packs [README.md](../../README.md) into the package (`PackageReadmeFile` i
 * Claude Code loads these files of a subfolder when the model reads a file in that subfolder.
 * Claude Code loads a rule with `paths` when the model reads a file that matches. Claude Code matches `paths` with the `ignore` package, which uses the rules of `.gitignore`. The pattern `**/*.md` also matches the files in `.github` and `.claude`.
 * Claude Code writes `Contents of <path>` before the text of each instruction file.
-* Claude Code reads `AGENTS.md` only if there is no `CLAUDE.md`. It does not read `.github/copilot-instructions.md` without an import.
+* By default, Claude Code reads `AGENTS.md` only if the folders from the root down to the start folder have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`. The plugin `agents-md` does this.
+* If the project has only a `.claude/rules` file, `~/.claude/CLAUDE.md`, the managed `CLAUDE.md`, or the `CLAUDE.md` of a folder from `--add-dir`, Claude Code reads `AGENTS.md`.
+* The option `instructionFiles` of the plugin has four values: `claude-md`, `claude-md-or-agents-md` (the default), `claude-md-and-agents-md`, and `managed-only`.
+* With `claude-md`, the plugin does not add a file. With `claude-md-and-agents-md`, Claude Code reads each `AGENTS.md` and each `CLAUDE.md`. If `CLAUDE.md` has an import of a file or a link to the file, Claude Code reads the file one time. With `managed-only`, Claude Code removes the instruction files of the project and of the user. The managed `CLAUDE.md` stays.
+* To set the option, use the `/config` row "Project instructions". You can also write the key `pluginConfigs."agents-md@builtin".options.instructionFiles` in `~/.claude/settings.json`, in the managed settings, or in the settings that you give with `--settings`. Claude Code does not read the key in the `.claude/settings.json` of a project.
+* For the source, refer to [mods/agents-md/README.md](https://github.com/anthropics/claude-code/blob/v2.1.337/mods/agents-md/README.md). The text of version 2.1.319 is the same.
+* Claude Code does not read `.github/copilot-instructions.md` without an import.
 * Claude Code resolves an import in `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/*.md`, and the files in `~/.claude`. The regular expression is `(?:^|\s)@((?:[^\s\\]|\\ )+)`.
 * The path starts in the folder of the file. Claude Code accepts `~/` and absolute paths. For a file outside the project, Claude Code asks for an approval one time.
 * Write a space in a path as `\ `. Quotes do not work.
