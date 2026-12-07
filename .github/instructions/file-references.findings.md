@@ -78,7 +78,7 @@ NuGet packs [README.md](../../README.md) into the package (`PackageReadmeFile` i
 * By default, Claude Code reads `AGENTS.md` only if the folders from the root down to the start folder have no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md`. The plugin `agents-md` does this.
 * If the project has only a `.claude/rules` file, `~/.claude/CLAUDE.md`, the managed `CLAUDE.md`, or the `CLAUDE.md` of a folder from `--add-dir`, Claude Code reads `AGENTS.md`.
 * The option `instructionFiles` of the plugin has four values: `claude-md`, `claude-md-or-agents-md` (the default), `claude-md-and-agents-md`, and `managed-only`.
-* With `claude-md`, the plugin does not add a file. With `claude-md-and-agents-md`, Claude Code reads each `AGENTS.md` and each `CLAUDE.md`. If `CLAUDE.md` has an import of a file or a link to the file, Claude Code reads the file one time. With `managed-only`, Claude Code removes the instruction files of the project and of the user. The managed `CLAUDE.md` stays.
+* With `claude-md`, the plugin does not add a file. With `claude-md-and-agents-md`, Claude Code reads each `AGENTS.md` and each `CLAUDE.md`. If `CLAUDE.md` has an import of a file, or is a symbolic link to the file, Claude Code reads the file one time. With `managed-only`, Claude Code removes the instruction files of the project and of the user. The managed `CLAUDE.md` stays.
 * To set the option, use the `/config` row "Project instructions". You can also write the key `pluginConfigs."agents-md@builtin".options.instructionFiles` in `~/.claude/settings.json`, in the managed settings, or in the settings that you give with `--settings`. Claude Code does not read the key in the `.claude/settings.json` of a project.
 * For the source, refer to [mods/agents-md/README.md](https://github.com/anthropics/claude-code/blob/v2.1.337/mods/agents-md/README.md). The text of version 2.1.319 is the same.
 * Claude Code does not read `.github/copilot-instructions.md` without an import.
@@ -117,6 +117,6 @@ The list of extensions:
 ## Upstream issues
 
 * [anthropics/claude-code#86060](https://github.com/anthropics/claude-code/issues/86060): a punctuation mark after the path stops an import. The issue is open.
-* [anthropics/claude-code#40202](https://github.com/anthropics/claude-code/issues/40202) (`.gms`) and [anthropics/claude-code#18518](https://github.com/anthropics/claude-code/issues/18518) (`.mdc`) asked for one more extension. The bot closed the two issues as stale.
+* [anthropics/claude-code#40202](https://github.com/anthropics/claude-code/issues/40202) (`.gms`) and [anthropics/claude-code#18518](https://github.com/anthropics/claude-code/issues/18518) (`.mdc`) asked for one more extension. The first issue also asked for a list that users can change. The bot closed the two issues as stale.
 * [anthropics/claude-code#104510](https://github.com/anthropics/claude-code/issues/104510) (`.qmd`) asks for one more extension. The issue is open.
-* On 2026-11-09, no issue asked for a list that users can change.
+* [anthropics/claude-code#108470](https://github.com/anthropics/claude-code/issues/108470) asks for a list that users can change. The issue is open.
